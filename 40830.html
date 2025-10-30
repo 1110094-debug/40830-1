@@ -1,0 +1,33 @@
+
+        
+        // 開始按鈕
+        startButton.addEventListener('click', () => {
+            initializeGame(); 
+        });
+
+        // 重啟按鈕
+        restartButton.addEventListener('click', () => {
+            initializeGame(); 
+        });
+
+        // 頁面載入時的初始狀態
+        function setupInitialState() {
+            clearInterval(timerInterval);
+            elapsedTime = 0; // 重設經過時間
+            gameRunning = false;
+            moves = 0;
+            matchesFound = 0;
+            
+            resetGridData(); 
+            
+            updateDisplay();
+            gameStatus.textContent = '點擊開始！';
+            messageOverlay.classList.add('hidden');
+            drawGrid();
+        }
+
+        window.onload = setupInitialState; // 確保在載入完成後設置初始狀態
+
+    </script>
+</body>
+</html>
